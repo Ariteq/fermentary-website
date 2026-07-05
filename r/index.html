@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cottura — Rezept</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         margin: 0; padding: 24px 16px 48px; background: #111; color: #eee;
+         display: flex; justify-content: center; }
+  @media (prefers-color-scheme: light) { body { background: #faf7f2; color: #222; } }
+  main { max-width: 520px; width: 100%; }
+  h1 { font-size: 1.7rem; margin: 0 0 2px; }
+  .style { color: #e0453a; font-weight: 600; margin-bottom: 18px; }
+  .card { background: rgba(128,128,128,.12); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+  .row { display: flex; justify-content: space-between; padding: 5px 0; font-size: .95rem; }
+  .row b { font-variant-numeric: tabular-nums; }
+  .muted { opacity: .65; font-size: .85rem; }
+  .cta { display: block; text-align: center; background: #e0453a; color: #fff;
+         text-decoration: none; font-weight: 700; padding: 14px; border-radius: 14px; margin: 20px 0 10px; }
+  .hint { text-align: center; font-size: .85rem; opacity: .7; }
+  .err { text-align: center; padding: 40px 0; }
+  .emoji { font-size: 2.6rem; text-align: center; display: block; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<main id="app"><p class="err">…</p></main>
+<script>
+(function () {
+  var de = (navigator.language || "en").toLowerCase().indexOf("de") === 0;
+  var L = de ? {
+    balls: "Teiglinge", each: "je", hyd: "Hydration", salt: "Salz", oil: "Öl",
+    sugar: "Zucker", plan: "Gare-Plan", hours: "h", notes: "Notizen",
+    open: "In Cottura öffnen 🍕", hint: "Cottura ist kostenlos für iPhone & iPad. App installiert? Button antippen — das Rezept landet direkt im Rechner.",
+    invalid: "Dieser Rezept-Link ist unvollständig oder beschädigt.",
+    title: "hat dir ein Pizzateig-Rezept geschickt"
+  } : {
+    balls: "Dough balls", each: "each", hyd: "Hydration", salt: "Salt", oil: "Oil",
+    sugar: "Sugar", plan: "Fermentation plan", hours: "h", notes: "Notes",
+    open: "Open in Cottura 🍕", hint: "Cottura is free for iPhone & iPad. Got the app? Tap the button and the recipe lands right in the calculator.",
+    invalid: "This recipe link is incomplete or damaged.",
+    title: "sent you a pizza dough recipe"
+  };
+  function esc(s) { var d = document.createElement("div"); d.textContent = String(s); return d.innerHTML; }
+  function b64urlDecode(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    return decodeURIComponent(Array.prototype.map.call(atob(s), function (c) {
+      return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(""));
+  }
+  var app = document.getElementById("app");
+  var data = (location.hash || "").replace(/^#/, "");
+  try {
+    if (!data) throw new Error("empty");
+    var r = JSON.parse(b64urlDecode(data));
+    var pct = function (v, digits) { return (v * 100).toFixed(digits) + " %"; };
+    var html = '<span class="emoji">🍕</span><h1>' + esc(r.name || "Pizza") + "</h1>" +
+      '<div class="style">' + esc(r.style || "") + "</div>" +
+      '<div class="card">' +
+      '<div class="row"><span>' + L.balls + '</span><b>' + esc(r.ballCount) + " × " + Math.round(r.ballWeight) + " g</b></div>" +
+      '<div class="row"><span>' + L.hyd + '</span><b>' + pct(r.hydration, 0) + "</b></div>" +
+      '<div class="row"><span>' + L.salt + '</span><b>' + pct(r.saltPercent, 1) + "</b></div>" +
+      (r.oilPercent > 0.001 ? '<div class="row"><span>' + L.oil + '</span><b>' + pct(r.oilPercent, 1) + "</b></div>" : "") +
+      (r.sugarPercent > 0.001 ? '<div class="row"><span>' + L.sugar + '</span><b>' + pct(r.sugarPercent, 1) + "</b></div>" : "") +
+      "</div>";
+    if (Array.isArray(r.stages) && r.stages.length) {
+      html += '<div class="card"><div class="muted">' + L.plan + "</div>";
+      r.stages.forEach(function (s) {
+        html += '<div class="row"><span>' + esc(s.name) + "</span><b>" +
+          (+s.hours).toLocaleString(de ? "de-DE" : "en-US") + " " + L.hours + " · " + Math.round(s.temperatureC) + " °C</b></div>";
+      });
+      html += "</div>";
+    }
+    if (r.notes) { html += '<div class="card"><div class="muted">' + L.notes + "</div><p>" + esc(r.notes) + "</p></div>"; }
+    html += '<a class="cta" href="cottura://recipe?data=' + encodeURIComponent(data) + '">' + L.open + "</a>" +
+      '<p class="hint">' + L.hint + "</p>";
+    app.innerHTML = html;
+  } catch (e) {
+    app.innerHTML = '<p class="err">🍕<br>' + L.invalid + "</p>";
+  }
+})();
+</script>
+</body>
+</html>
