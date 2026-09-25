@@ -40,37 +40,43 @@
 <body>
   <div class="container">
     <h1>Cottura — Privacy Policy</h1>
-    <p class="meta">Last updated / Stand: 2026-05-14</p>
+    <p class="meta">Last updated / Stand: 2026-09-25 · <a href="support/" style="color:#f5e6c8">Support</a></p>
 
     <h2>English</h2>
     <p>Cottura respects your privacy. Here's our complete data practice:</p>
     <ul>
-      <li><strong>No data collection by us:</strong> Cottura (Alexander Riesenbeck) does not collect, store, or transmit any personal data to its own servers. We have no servers.</li>
-      <li><strong>No analytics:</strong> No tracking, no usage analytics, no third-party crash reporters.</li>
+      <li><strong>Who is responsible:</strong> Cottura is developed by Alexander Riesenbeck (Germany). Contact: see <a href="support/" style="color:#f5e6c8">Support</a>.</li>
+      <li><strong>No data collection by us:</strong> Cottura does not collect, store, or transmit any personal data to its own servers. We have no servers.</li>
+      <li><strong>No analytics:</strong> No tracking, no usage analytics, no third-party crash reporters, no advertising.</li>
       <li><strong>No accounts:</strong> No login, no email collection, no user identifiers managed by Cottura.</li>
-      <li><strong>iCloud sync (optional, default on, since v1.3):</strong> If iCloud sync is enabled in Settings → More, your recipes, baked-pizza history, photos, shopping items and active timers are synchronized between your own Apple devices via Apple's <strong>CloudKit private database</strong>. Data stays inside <em>your</em> Apple Account — Cottura has no access to it. You can disable the sync any time in the Settings; data then remains only on the local device. Apple's privacy practices for iCloud apply (<a href="https://www.apple.com/legal/privacy/" style="color:#f5e6c8">apple.com/legal/privacy</a>).</li>
-      <li><strong>Local storage:</strong> Without iCloud sync, all data stays on the device.</li>
-      <li><strong>Photos:</strong> If you attach a bake photo, it is stored as JPG inside the SwiftData store on the device (and inside your iCloud private database if sync is on). Photos never leave your Apple Account.</li>
-      <li><strong>iOS notifications:</strong> If you enable timer notifications, these are scheduled by iOS locally — no server is involved.</li>
-      <li><strong>Recipe sharing (file since v1.2, QR code since v1.4):</strong> When you share a recipe, the recipe data is encoded as JSON and saved either as a <code>.cottura</code> file or as base64url-encoded data inside a <code>cottura://</code> URL (QR code). The destination (AirDrop, Mail, Messages, scanning the QR code) is fully your choice; Cottura never transmits recipe data to any server.</li>
-      <li><strong>No third-party SDKs:</strong> Cottura uses only Apple's first-party frameworks. No external services.</li>
+      <li><strong>iCloud sync (optional, on by default):</strong> If iCloud sync is enabled (More tab), your recipes, baked-pizza history including ratings, notes and photos, shopping items, sourdough starters and feedings, and active timers are synchronized between your own Apple devices via Apple's <strong>CloudKit private database</strong>. In addition, iCloud key-value storage holds a single marker of which app version you last saw, so the "What's new" note is not repeated on each device. This data stays inside <em>your</em> Apple Account — Cottura has no access to it. You can turn sync off any time; data then remains only on the device. Apple's privacy policy applies (<a href="https://www.apple.com/legal/privacy/" style="color:#f5e6c8">apple.com/legal/privacy</a>).</li>
+      <li><strong>Stored only on the device:</strong> Settings (units, oven, mixer, kitchen temperature) and your personal yeast calibration are kept locally and are not synced.</li>
+      <li><strong>Apple Watch, widgets, Live Activity:</strong> To show the running timer, the app shares timer and ingredient data with its own widgets on the device and with your paired Apple Watch (Apple's WatchConnectivity). Nothing leaves your devices.</li>
+      <li><strong>Notifications:</strong> Timer notifications are scheduled locally by iOS — no server is involved.</li>
+      <li><strong>Sharing a recipe as a file:</strong> The recipe (amounts, fermentation stages, notes, rating and — only if you choose so — its photo) is saved as a <code>.cottura</code> file. Where it goes (AirDrop, Mail, Messages, Files) is entirely your choice.</li>
+      <li><strong>Sharing a recipe as a QR code:</strong> The QR code contains a link to <code>ariteq.github.io/cottura-website/r/</code>. The recipe itself (amounts and stages, no notes, no photo) is encoded in the part of the link after the <code>#</code>, which browsers do not send to the server. If the QR code is opened without the app installed, the recipe is displayed by this web page directly in the browser. The page is hosted by GitHub Pages; like any website, GitHub may log technical access data such as the IP address (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" style="color:#f5e6c8">GitHub Privacy Statement</a>). Cottura receives none of this.</li>
+      <li><strong>No third-party SDKs:</strong> Cottura uses only Apple's first-party frameworks.</li>
+      <li><strong>Your rights:</strong> Since we hold no data about you, there is nothing we could disclose or delete. You control all data yourself: delete it in the app, remove the app, or delete the iCloud data via Settings → [your name] → iCloud → Manage Storage → Cottura.</li>
     </ul>
-    <p>If you delete the app, local data is removed from the device. iCloud-synced data remains in your Apple Account until you delete it via Settings → Apple ID → iCloud → Manage Storage → Cottura, or until you delete the data inside the app on any of your devices.</p>
+    <p>If you delete the app, local data is removed from the device. iCloud-synced data remains in your Apple Account until you delete it as described above or inside the app on any of your devices.</p>
 
     <h2>Deutsch</h2>
     <p>Cottura respektiert deine Privatsphäre. Hier ist unsere vollständige Datenpraxis:</p>
     <ul>
-      <li><strong>Keine Datensammlung durch uns:</strong> Cottura (Alexander Riesenbeck) sammelt, speichert oder überträgt keine personenbezogenen Daten an eigene Server. Wir betreiben keine Server.</li>
-      <li><strong>Kein Tracking:</strong> Keine Analytik, keine Nutzungsstatistiken, keine Drittanbieter-Crash-Reporter.</li>
+      <li><strong>Verantwortlich:</strong> Cottura wird von Alexander Riesenbeck (Deutschland) entwickelt. Kontakt: siehe <a href="support/" style="color:#f5e6c8">Support</a>.</li>
+      <li><strong>Keine Datensammlung durch uns:</strong> Cottura sammelt, speichert oder überträgt keine personenbezogenen Daten an eigene Server. Wir betreiben keine Server.</li>
+      <li><strong>Kein Tracking:</strong> Keine Analytik, keine Nutzungsstatistiken, keine Drittanbieter-Crash-Reporter, keine Werbung.</li>
       <li><strong>Keine Accounts:</strong> Kein Login, keine E-Mail-Erfassung, keine Nutzer-IDs durch Cottura.</li>
-      <li><strong>iCloud-Sync (optional, Default an, seit v1.3):</strong> Wenn iCloud-Sync in Einstellungen → Mehr aktiviert ist, werden deine Rezepte, Backhistorie, Fotos, Einkaufslisten-Einträge und aktiven Timer zwischen deinen eigenen Apple-Geräten über Apples <strong>CloudKit private database</strong> synchronisiert. Die Daten bleiben innerhalb <em>deines</em> Apple-Accounts — Cottura hat keinen Zugriff darauf. Du kannst den Sync jederzeit in den Einstellungen deaktivieren; die Daten bleiben dann nur auf dem lokalen Gerät. Es gilt Apples Datenschutzerklärung für iCloud (<a href="https://www.apple.com/de/legal/privacy/" style="color:#f5e6c8">apple.com/de/legal/privacy</a>).</li>
-      <li><strong>Lokale Speicherung:</strong> Ohne iCloud-Sync bleiben alle Daten auf dem Gerät.</li>
-      <li><strong>Fotos:</strong> Wenn du ein Pizza-Foto anhängst, wird es als JPG im SwiftData-Speicher des Geräts abgelegt (und in deiner iCloud-privaten-Datenbank, wenn Sync aktiv). Fotos verlassen deinen Apple-Account nicht.</li>
-      <li><strong>iOS-Benachrichtigungen:</strong> Wenn du Timer-Notifications aktivierst, werden sie lokal von iOS geplant — kein Server beteiligt.</li>
-      <li><strong>Rezept-Sharing (Datei seit v1.2, QR-Code seit v1.4):</strong> Wenn du ein Rezept teilst, werden die Rezeptdaten als JSON kodiert und entweder als <code>.cottura</code>-Datei gespeichert oder als base64url-Daten in eine <code>cottura://</code>-URL (QR-Code) verpackt. Das Ziel (AirDrop, Mail, Nachrichten, QR-Code scannen) wählst du selbst; Cottura überträgt Rezeptdaten zu keinem Server.</li>
-      <li><strong>Keine Drittanbieter-SDKs:</strong> Cottura nutzt ausschließlich Apple-eigene Frameworks. Keine externen Dienste.</li>
+      <li><strong>iCloud-Sync (optional, standardmäßig an):</strong> Wenn iCloud-Sync (Tab „Mehr“) aktiviert ist, werden deine Rezepte, deine Back-Historie samt Bewertungen, Notizen und Fotos, die Einkaufsliste, Sauerteig-Anstellgüter und Fütterungen sowie laufende Timer zwischen deinen eigenen Apple-Geräten über Apples <strong>private CloudKit-Datenbank</strong> synchronisiert. Zusätzlich liegt im iCloud-Schlüssel-Wert-Speicher nur ein Vermerk, welche App-Version du zuletzt gesehen hast, damit der Hinweis „Neu in dieser Version“ nicht auf jedem Gerät erneut erscheint. Diese Daten bleiben in <em>deinem</em> Apple-Account — Cottura hat keinen Zugriff darauf. Du kannst den Sync jederzeit abschalten; die Daten bleiben dann nur auf dem Gerät. Es gilt Apples Datenschutzerklärung (<a href="https://www.apple.com/de/legal/privacy/" style="color:#f5e6c8">apple.com/de/legal/privacy</a>).</li>
+      <li><strong>Nur auf dem Gerät:</strong> Einstellungen (Einheiten, Ofen, Kneter, Küchentemperatur) und deine persönliche Hefe-Kalibrierung bleiben lokal und werden nicht synchronisiert.</li>
+      <li><strong>Apple Watch, Widgets, Live Activity:</strong> Um den laufenden Timer anzuzeigen, gibt die App Timer- und Zutatendaten an ihre eigenen Widgets auf dem Gerät und an deine gekoppelte Apple Watch weiter (Apples WatchConnectivity). Nichts davon verlässt deine Geräte.</li>
+      <li><strong>Mitteilungen:</strong> Timer-Mitteilungen plant iOS lokal — kein Server beteiligt.</li>
+      <li><strong>Rezept als Datei teilen:</strong> Das Rezept (Mengen, Gärstufen, Notizen, Bewertung und — nur wenn du es auswählst — das Foto) wird als <code>.cottura</code>-Datei gespeichert. Wohin sie geht (AirDrop, Mail, Nachrichten, Dateien), entscheidest du.</li>
+      <li><strong>Rezept als QR-Code teilen:</strong> Der QR-Code enthält einen Link auf <code>ariteq.github.io/cottura-website/r/</code>. Das Rezept selbst (Mengen und Stufen, keine Notizen, kein Foto) steckt im Teil des Links nach dem <code>#</code>, den Browser nicht an den Server senden. Wird der QR-Code ohne installierte App geöffnet, zeigt diese Webseite das Rezept direkt im Browser an. Die Seite liegt bei GitHub Pages; wie bei jeder Website kann GitHub technische Zugriffsdaten wie die IP-Adresse protokollieren (<a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" style="color:#f5e6c8">GitHub-Datenschutzerklärung</a>). Cottura erhält davon nichts.</li>
+      <li><strong>Keine Drittanbieter-SDKs:</strong> Cottura nutzt ausschließlich Apple-eigene Frameworks.</li>
+      <li><strong>Deine Rechte:</strong> Da wir keine Daten über dich speichern, gibt es bei uns nichts, worüber wir Auskunft geben oder was wir löschen könnten. Du verwaltest alle Daten selbst: in der App löschen, die App entfernen oder die iCloud-Daten über Einstellungen → [dein Name] → iCloud → Speicher verwalten → Cottura löschen.</li>
     </ul>
-    <p>Wenn du die App löschst, werden lokale Daten vom Gerät entfernt. iCloud-synchronisierte Daten verbleiben in deinem Apple-Account, bis du sie über Einstellungen → Apple-ID → iCloud → Speicher verwalten → Cottura löschst, oder bis du die Daten innerhalb der App auf einem deiner Geräte löschst.</p>
+    <p>Wenn du die App löschst, werden die lokalen Daten vom Gerät entfernt. iCloud-synchronisierte Daten bleiben in deinem Apple-Account, bis du sie wie oben beschrieben oder in der App auf einem deiner Geräte löschst.</p>
   </div>
 </body>
 </html>
