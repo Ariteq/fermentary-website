@@ -29,20 +29,60 @@
 <main id="app"><p class="err">…</p></main>
 <script>
 (function () {
-  var de = (navigator.language || "en").toLowerCase().indexOf("de") === 0;
+  var lang = (navigator.language || "en").toLowerCase();
+  var de = lang.indexOf("de") === 0;
+  // USA: Temperaturen in °F (wie die App bei US-Region).
+  var fahrenheit = lang === "en-us";
   var L = de ? {
     balls: "Teiglinge", each: "je", hyd: "Hydration", salt: "Salz", oil: "Öl",
     sugar: "Zucker", plan: "Gare-Plan", hours: "h", notes: "Notizen",
+    yeast: "Hefe", preferment: "Vorteig", ofFlour: "des Mehls",
+    block: "als Block",
     open: "In Cottura öffnen 🍕", hint: "Cottura ist kostenlos für iPhone & iPad. App installiert? Button antippen — das Rezept landet direkt im Rechner.",
     invalid: "Dieser Rezept-Link ist unvollständig oder beschädigt.",
     title: "hat dir ein Pizzateig-Rezept geschickt"
   } : {
     balls: "Dough balls", each: "each", hyd: "Hydration", salt: "Salt", oil: "Oil",
     sugar: "Sugar", plan: "Fermentation plan", hours: "h", notes: "Notes",
+    yeast: "Yeast", preferment: "Preferment", ofFlour: "of the flour",
+    block: "in one piece",
     open: "Open in Cottura 🍕", hint: "Cottura is free for iPhone & iPad. Got the app? Tap the button and the recipe lands right in the calculator.",
     invalid: "This recipe link is incomplete or damaged.",
     title: "sent you a pizza dough recipe"
   };
+  // Standard-Namen aus der App (deutsche Keys / rawValues) → Anzeige.
+  // Eigene Stufennamen bleiben, wie der Absender sie geschrieben hat.
+  var STYLES = {
+    napoletana: ["Napoletana", "Napoletana"], newYork: ["New York", "New York"],
+    tondaRomana: ["Tonda Romana", "Tonda Romana"], alTaglio: ["Al Taglio", "Al Taglio"],
+    pinsa: ["Pinsa Romana", "Pinsa Romana"], detroit: ["Detroit", "Detroit"],
+    chicagoDeepDish: ["Chicago Deep Dish", "Chicago Deep Dish"], sicilian: ["Sicilian", "Sicilian"],
+    focaccia: ["Focaccia", "Focaccia"], pita: ["Pita", "Pita"],
+    turkishFlatbread: ["Türkisches Fladenbrot", "Turkish flatbread"],
+    custom: ["Eigenes Rezept", "Custom recipe"]
+  };
+  var STAGES = {
+    "Autolyse + Stockgare": "Autolyse + bulk fermentation",
+    "Kühlschrank-Reifung": "Cold ferment (fridge)",
+    "Kühlschrank": "Fridge",
+    "Neue Stufe": "New stage",
+    "Stockgare warm": "Bulk fermentation (warm)",
+    "Stockgare": "Bulk fermentation",
+    "Stückgare im Blech": "Final proof in tray",
+    "Stückgare warm": "Final proof (warm)",
+    "Biga": "Biga",
+    "Poolish": "Poolish"
+  };
+  var YEASTS = {
+    cy: ["Frischhefe", "Fresh yeast"], ady: ["Trockenhefe (ADY)", "Active dry yeast (ADY)"],
+    idy: ["Trockenhefe (IDY)", "Instant dry yeast (IDY)"], fsd: ["Sauerteig fest", "Firm sourdough"],
+    lm: ["Lievito Madre", "Lievito Madre"], lsd: ["Sauerteig flüssig", "Liquid sourdough"]
+  };
+  function pick(pair) { return pair ? (de ? pair[0] : pair[1]) : null; }
+  function stageName(n) { return de ? n : (STAGES[n] || n); }
+  function temp(c) {
+    return fahrenheit ? Math.round(c * 9 / 5 + 32) + " °F" : Math.round(c) + " °C";
+  }
   function esc(s) { var d = document.createElement("div"); d.textContent = String(s); return d.innerHTML; }
   function b64urlDecode(s) {
     s = s.replace(/-/g, "+").replace(/_/g, "/");
@@ -58,19 +98,23 @@
     var r = JSON.parse(b64urlDecode(data));
     var pct = function (v, digits) { return (v * 100).toFixed(digits) + " %"; };
     var html = '<span class="emoji">🍕</span><h1>' + esc(r.name || "Pizza") + "</h1>" +
-      '<div class="style">' + esc(r.style || "") + "</div>" +
+      '<div class="style">' + esc(pick(STYLES[r.style]) || r.style || "") + "</div>" +
       '<div class="card">' +
       '<div class="row"><span>' + L.balls + '</span><b>' + esc(r.ballCount) + " × " + Math.round(r.ballWeight) + " g</b></div>" +
       '<div class="row"><span>' + L.hyd + '</span><b>' + pct(r.hydration, 0) + "</b></div>" +
       '<div class="row"><span>' + L.salt + '</span><b>' + pct(r.saltPercent, 1) + "</b></div>" +
       (r.oilPercent > 0.001 ? '<div class="row"><span>' + L.oil + '</span><b>' + pct(r.oilPercent, 1) + "</b></div>" : "") +
       (r.sugarPercent > 0.001 ? '<div class="row"><span>' + L.sugar + '</span><b>' + pct(r.sugarPercent, 1) + "</b></div>" : "") +
+      (r.yeastTypeRaw ? '<div class="row"><span>' + L.yeast + '</span><b>' + esc(pick(YEASTS[r.yeastTypeRaw]) || r.yeastTypeRaw) + "</b></div>" : "") +
+      (r.useBiga ? '<div class="row"><span>' + L.preferment + '</span><b>Biga · ' + pct(r.bigaPercent != null ? r.bigaPercent : 0.5, 0) + " " + L.ofFlour + "</b></div>" :
+       r.usePoolish ? '<div class="row"><span>' + L.preferment + '</span><b>Poolish · ' + pct(r.poolishPercent != null ? r.poolishPercent : 0.3, 0) + " " + L.ofFlour + "</b></div>" : "") +
       "</div>";
     if (Array.isArray(r.stages) && r.stages.length) {
       html += '<div class="card"><div class="muted">' + L.plan + "</div>";
       r.stages.forEach(function (s) {
-        html += '<div class="row"><span>' + esc(s.name) + "</span><b>" +
-          (+s.hours).toLocaleString(de ? "de-DE" : "en-US") + " " + L.hours + " · " + Math.round(s.temperatureC) + " °C</b></div>";
+        var form = s.asBlock === true ? ' <span class="muted">(' + L.block + ")</span>" : "";
+        html += '<div class="row"><span>' + esc(stageName(s.name)) + form + "</span><b>" +
+          (+s.hours).toLocaleString(de ? "de-DE" : "en-US") + " " + L.hours + " · " + temp(+s.temperatureC) + "</b></div>";
       });
       html += "</div>";
     }
